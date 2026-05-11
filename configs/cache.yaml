@@ -1,0 +1,15 @@
+similarity_threshold: 0.92   # 0.0-1.0 — higher = stricter, lower = more cache hits
+enabled: true
+
+embedder:
+  provider: local              # local | openai | proxy
+  model: "all-MiniLM-L6-v2"  # local: free. openai: text-embedding-3-small
+
+store:
+  path: "~/.nano-cache"
+  max_entries: 10000
+  ttl_seconds: 0              # 0 = never expire. 86400 = 24h
+
+# Middleware mode — sits in front of nano-proxy
+proxy_middleware: false
+proxy_port: 8766
